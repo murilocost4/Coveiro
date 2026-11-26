@@ -51,3 +51,12 @@ Thumbs.db
 
 # Zips baixados (os assets extraídos ficam em Assets/ThirdParty)
 /_Downloads/
+
+# Builds gerados (não vão para o Git; mande o zip direto para quem for testar)
+/Builds/
+/OCoveiro-*
+/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/*_BurstDebugInformation_DoNotShip/
+/UnityPlayer.so
+/UnityPlayer.dll
+/libdecor*.so*

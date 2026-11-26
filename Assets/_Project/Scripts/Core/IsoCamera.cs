@@ -27,12 +27,18 @@ namespace OCoveiro.Core
         private float shakeDuration;
         private float shakeTimeLeft;
 
+        private bool cinematic;
+        private Vector3 cinematicPoint;
+        private float cinematicZoom = 1f;
+        private float zoom = 1f;
+
         private Quaternion Rotation => Quaternion.Euler(pitch, yaw, 0f);
-        private Vector3 Focus => target.position + Vector3.up * focusHeight;
-        private Vector3 DesiredPosition => Focus + Rotation * new Vector3(0f, 0f, -distance);
+        private Vector3 Focus => (cinematic ? cinematicPoint : target.position) + Vector3.up * focusHeight;
+        private Vector3 DesiredPosition => Focus + Rotation * new Vector3(0f, 0f, -distance * zoom);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => instance = null;
+
 
         /// <summary>Treme a câmera do jogador local (força em metros, duração em segundos).</summary>
         public static void Shake(float strength, float duration)
@@ -43,6 +49,23 @@ namespace OCoveiro.Core
             instance.shakeStrength = strength;
             instance.shakeDuration = Mathf.Max(0.01f, duration);
             instance.shakeTimeLeft = instance.shakeDuration;
+        }
+
+        /// <summary>Cena (ex.: o rito): a câmera vai até um ponto e aproxima (zoom &lt; 1 = mais perto).</summary>
+        public static void SetCinematic(Vector3 point, float zoomFactor)
+        {
+            if (instance == null) return;
+            instance.cinematic = true;
+            instance.cinematicPoint = point;
+            instance.cinematicZoom = Mathf.Clamp(zoomFactor, 0.2f, 2f);
+        }
+
+        /// <summary>Volta a seguir o jogador.</summary>
+        public static void ClearCinematic()
+        {
+            if (instance == null) return;
+            instance.cinematic = false;
+            instance.cinematicZoom = 1f;
         }
 
         private void Awake()
@@ -56,6 +79,21 @@ namespace OCoveiro.Core
             if (instance == this) instance = null;
         }
 
+        private float nextSearch;
+
+        private Transform FindLocalPlayer()
+        {
+            if (Time.unscaledTime < nextSearch) return null;
+            nextSearch = Time.unscaledTime + 0.25f;
+            foreach (var player in OCoveiro.Player.PlayerAppearance.All)
+            {
+                if (player == null || !player.IsOwner) continue;
+                SetTarget(player.transform);
+                return player.transform;
+            }
+            return null;
+        }
+
         public void SetTarget(Transform newTarget)
         {
             target = newTarget;
@@ -67,9 +105,12 @@ namespace OCoveiro.Core
 
         private void LateUpdate()
         {
+            if (target == null) target = FindLocalPlayer(); // cena nova: acha o jogador de novo
             if (target == null) return;
 
-            followPosition = Vector3.SmoothDamp(followPosition, DesiredPosition, ref velocity, smoothTime);
+            zoom = Mathf.MoveTowards(zoom, cinematicZoom, Time.deltaTime * 0.6f);
+            float smooth = cinematic ? smoothTime * 8f : smoothTime; // na cena, a câmera desliza devagar
+            followPosition = Vector3.SmoothDamp(followPosition, DesiredPosition, ref velocity, smooth);
             transform.SetPositionAndRotation(followPosition + ShakeOffset(), Rotation);
         }
 

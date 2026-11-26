@@ -20,6 +20,9 @@ namespace OCoveiro.EditorTools
             assetPath.StartsWith(Root + "Characters/") ||
             (assetPath.StartsWith(Root + "Skeletons/") && !assetPath.StartsWith(Root + "Skeletons/Weapons/"));
 
+        /// <summary>Mudou a regra de importação: subir este número reimporta os modelos do KayKit.</summary>
+        public override uint GetVersion() => 2;
+
         private void OnPreprocessModel()
         {
             if (!IsKayKit) return;
@@ -39,6 +42,8 @@ namespace OCoveiro.EditorTools
             {
                 importer.animationType = ModelImporterAnimationType.None;
                 importer.importAnimation = false;
+                // Cenário: a malha precisa ser legível para o NavMesh feito durante o jogo (na build também).
+                importer.isReadable = true;
             }
         }
 

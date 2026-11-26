@@ -22,10 +22,19 @@ namespace OCoveiro.Player
         private InputAction debugRefill;
         private InputAction[] all;
 
-        public Vector2 Move => move != null ? move.ReadValue<Vector2>() : Vector2.zero;
+        /// <summary>
+        /// Ligado enquanto um menu (pausa, menu principal) está aberto: o personagem ignora o controle.
+        /// O jogo NÃO para (é online), só o seu personagem fica parado.
+        /// </summary>
+        public static bool InputBlocked { get; set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => InputBlocked = false;
+
+        public Vector2 Move => move != null && !InputBlocked ? move.ReadValue<Vector2>() : Vector2.zero;
         /// <summary>Analógico direito (mira no controle).</summary>
-        public Vector2 AimStick => aim != null ? aim.ReadValue<Vector2>() : Vector2.zero;
-        public bool HeavyHeld => heavyAttack != null && heavyAttack.IsPressed();
+        public Vector2 AimStick => aim != null && !InputBlocked ? aim.ReadValue<Vector2>() : Vector2.zero;
+        public bool HeavyHeld => heavyAttack != null && !InputBlocked && heavyAttack.IsPressed();
 
         public bool LightPressed => Pressed(lightAttack);
         public bool HeavyPressed => Pressed(heavyAttack);
@@ -33,6 +42,8 @@ namespace OCoveiro.Player
         public bool LanternPressed => Pressed(lantern);
         public bool HealPressed => Pressed(heal);
         public bool InteractPressed => Pressed(interact);
+        /// <summary>Segurando o botão de interagir (reanimar o parceiro).</summary>
+        public bool InteractHeld => interact != null && !InputBlocked && interact.IsPressed();
         public bool DebugDamagePressed => Pressed(debugDamage);
         public bool DebugRefillPressed => Pressed(debugRefill);
 
@@ -98,6 +109,6 @@ namespace OCoveiro.Player
             LastDeviceWasGamepad = context.control?.device is Gamepad;
         }
 
-        private static bool Pressed(InputAction action) => action != null && action.WasPressedThisFrame();
+        private static bool Pressed(InputAction action) => action != null && !InputBlocked && action.WasPressedThisFrame();
     }
 }

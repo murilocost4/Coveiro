@@ -25,6 +25,7 @@ GameObject:
   - component: {fileID: 8338129722997917227}
   - component: {fileID: 9144788860291068995}
   - component: {fileID: 3390618375477933350}
+  - component: {fileID: 7358978070289422136}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -349,6 +350,20 @@ MonoBehaviour:
   boneName: handslot.l
   localPosition: {x: 0, y: -0.12, z: 0}
   localEuler: {x: 0, y: 0, z: 0}
+--- !u!114 &7358978070289422136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1025653315409150555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76ab3cc2e9d8f44ab862583c878f6af6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OCoveiro.Player.PlayerInteractor
+  ShowTopMostFoldoutHeaderGroup: 1
+  stats: {fileID: 11400000, guid: 02f0bbe9c1a38489192be33b09f40734, type: 2}
 --- !u!1 &1515820368222721809
 GameObject:
   m_ObjectHideFlags: 0

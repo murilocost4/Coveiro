@@ -22,8 +22,8 @@ namespace OCoveiro.EditorTools
     /// </summary>
     public static class ModelSetup
     {
-        private const string KayKit = "Assets/ThirdParty/KayKit";
-        private const string ControllerFolder = "Assets/_Project/Animation";
+        internal const string KayKit = "Assets/ThirdParty/KayKit";
+        internal const string ControllerFolder = "Assets/_Project/Animation";
         private const string PlayerControllerPath = ControllerFolder + "/Jogador.controller";
         private const string UndeadControllerPath = ControllerFolder + "/MortoVivo.controller";
         private const string PlayerPrefabPath = "Assets/_Project/Prefabs/Player.prefab";
@@ -49,6 +49,7 @@ namespace OCoveiro.EditorTools
         {
             { "Death_A", "Death_A_Pose" },
             { "Skeletons_Death", "Skeletons_Death_Pose" },
+            { "Sit_Floor_Down", "Sit_Floor_Idle" }, // a Viúva de joelhos
         };
 
         [MenuItem("O Coveiro/6. Aplicar modelos KayKit", priority = 40)]
@@ -87,7 +88,7 @@ namespace OCoveiro.EditorTools
 
         // ================================================================ importação
 
-        private static void ReimportIfNeeded()
+        internal static void ReimportIfNeeded()
         {
             var folders = new[] { KayKit + "/Characters", KayKit + "/Skeletons", KayKit + "/Animations" };
             foreach (var guid in AssetDatabase.FindAssets("t:Model", folders))
@@ -105,7 +106,7 @@ namespace OCoveiro.EditorTools
             }
         }
 
-        private static Dictionary<string, AnimationClip> LoadClips()
+        internal static Dictionary<string, AnimationClip> LoadClips()
         {
             var clips = new Dictionary<string, AnimationClip>();
             foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { KayKit + "/Animations" }))
@@ -119,7 +120,7 @@ namespace OCoveiro.EditorTools
 
         // ================================================================ Animator Controllers
 
-        private static AnimatorController BuildController(string path, Dictionary<string, AnimationClip> clips,
+        internal static AnimatorController BuildController(string path, Dictionary<string, AnimationClip> clips,
             string idle, string walk, string run, float walkSpeed, float runSpeed, IEnumerable<string> actions)
         {
             EnsureFolder(ControllerFolder);
@@ -403,7 +404,7 @@ namespace OCoveiro.EditorTools
 
         // ================================================================ utilitários
 
-        private static void SetupAnimator(GameObject model, RuntimeAnimatorController controller)
+        internal static void SetupAnimator(GameObject model, RuntimeAnimatorController controller)
         {
             var animator = model.GetComponent<Animator>();
             if (animator == null) animator = model.AddComponent<Animator>();
@@ -416,7 +417,7 @@ namespace OCoveiro.EditorTools
         /// Encaixa o modelo: vira para a frente do prefab (usando a direção do pé até os dedos),
         /// ajusta a altura e apoia os pés no chão.
         /// </summary>
-        private static void FitModel(Transform model, float height, bool alignFeet = true, bool alignForward = true)
+        internal static void FitModel(Transform model, float height, bool alignFeet = true, bool alignForward = true)
         {
             model.localPosition = Vector3.zero;
             model.localRotation = Quaternion.identity;
@@ -474,7 +475,7 @@ namespace OCoveiro.EditorTools
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static GameObject FindModel(string name, string folder)
+        internal static GameObject FindModel(string name, string folder)
         {
             foreach (var guid in AssetDatabase.FindAssets($"{name} t:Model", new[] { folder }))
             {
@@ -484,7 +485,7 @@ namespace OCoveiro.EditorTools
             return null;
         }
 
-        private static Transform FindDeep(Transform parent, string name)
+        internal static Transform FindDeep(Transform parent, string name)
         {
             if (parent.name == name) return parent;
             foreach (Transform child in parent)

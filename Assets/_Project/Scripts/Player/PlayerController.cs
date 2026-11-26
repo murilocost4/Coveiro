@@ -1,5 +1,7 @@
 using OCoveiro.Core;
+using OCoveiro.World;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 
 namespace OCoveiro.Player
@@ -31,6 +33,7 @@ namespace OCoveiro.Player
         private static readonly int SpeedHash = Animator.StringToHash("Speed");
 
         private CharacterController controller;
+        private NetworkTransform networkTransform;
         private PlayerInputReader input;
         private Transform cameraTransform;
         private float verticalVelocity;
@@ -55,6 +58,7 @@ namespace OCoveiro.Player
         private void Awake()
         {
             controller = GetComponent<CharacterController>();
+            networkTransform = GetComponent<NetworkTransform>();
             input = GetComponent<PlayerInputReader>();
         }
 
@@ -62,8 +66,21 @@ namespace OCoveiro.Player
         {
             if (!IsOwner) return;
 
-            // Host (id 0) nasce na origem; o convidado nasce ao lado.
-            Teleport(new Vector3(OwnerClientId * spawnSpacing, 0f, 0f));
+            // Nasce na frente do altar ativo; sem altar, o host (id 0) nasce na origem e o convidado ao lado.
+            // (Posição direta: o NetworkTransform ainda está se inicializando. Se houver altar ativo,
+            // o host reposiciona o jogador nele logo em seguida.)
+            Vector3 spawn = new Vector3(OwnerClientId * spawnSpacing, 0f, 0f);
+            Quaternion facing = transform.rotation;
+            var altar = CheckpointManager.Instance != null ? CheckpointManager.Instance.ActiveAltar : null;
+            if (altar != null)
+            {
+                int slot = OwnerClientId == NetworkManager.ServerClientId ? 0 : 1;
+                spawn = altar.SpawnPoint(slot);
+                facing = altar.SpawnRotation;
+            }
+            controller.enabled = false;
+            transform.SetPositionAndRotation(spawn, facing);
+            controller.enabled = true;
 
             var cam = Camera.main;
             if (cam == null) return;
@@ -144,13 +161,26 @@ namespace OCoveiro.Player
             impulse += velocity;
         }
 
-        public void Teleport(Vector3 position)
+        public void Teleport(Vector3 position) => Teleport(position, transform.rotation);
+
+        /// <summary>
+        /// Leva o personagem direto para outro lugar (nascer, despertar no altar).
+        /// Pelo NetworkTransform, o parceiro vê o personagem sumir e aparecer, em vez de deslizar pelo mapa.
+        /// </summary>
+        public void Teleport(Vector3 position, Quaternion rotation)
         {
             controller.enabled = false; // o CharacterController ignora teleportes se estiver ligado
-            transform.position = position;
+            if (networkTransform != null && networkTransform.IsSpawned && networkTransform.CanCommitToTransform)
+                networkTransform.Teleport(position, rotation, transform.localScale);
+            else
+                transform.SetPositionAndRotation(position, rotation);
             controller.enabled = true;
             impulse = Vector3.zero;
             dashTimeLeft = 0f;
+            verticalVelocity = 0f;
+
+            // A câmera pula junto (sem "voar" pelo mapa).
+            if (IsOwner && cameraTransform != null && cameraTransform.TryGetComponent(out IsoCamera iso)) iso.SetTarget(transform);
         }
 
         /// <summary>Converte um input 2D numa direção no chão, relativa à câmera isométrica.</summary>
@@ -160,6 +190,7 @@ namespace OCoveiro.Player
 
             Vector3 forward = Vector3.forward;
             Vector3 right = Vector3.right;
+            if (cameraTransform == null && Camera.main != null) cameraTransform = Camera.main.transform; // cena nova
             if (cameraTransform != null)
             {
                 forward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;

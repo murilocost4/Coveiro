@@ -86,6 +86,9 @@ namespace OCoveiro.Player
 
         public void PlayAttack(AttackKind kind, int comboStep, WeaponData.AttackData attack)
         {
+            // O "zum" da pá sai no momento do golpe (fim da preparação).
+            Sfx.Play(kind == AttackKind.Heavy ? "swing_heavy" : "swing_light", transform.position + Vector3.up,
+                     kind == AttackKind.Heavy ? 0.9f : 0.7f, attack.windup * 0.8f);
             if (Animated)
             {
                 float toImpact = attack.windup + attack.active;
@@ -123,11 +126,13 @@ namespace OCoveiro.Player
 
         public void PlayDodge(float seconds)
         {
+            Sfx.Play("dodge", transform.position, 0.6f);
             if (Animated) anim.PlayFitted(Dodge, seconds, 0.05f);
         }
 
         public void PlayDrink(float seconds)
         {
+            Sfx.Play("drink", transform.position + Vector3.up, 0.8f, seconds * 0.35f);
             if (Animated) anim.PlayFitted(Drink, seconds);
         }
 

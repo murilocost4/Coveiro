@@ -389,7 +389,7 @@ namespace OCoveiro.EditorTools
         }
 
         /// <summary>NavMesh gerado ao abrir a cena, a partir dos colliders do chão e das paredes.</summary>
-        private static void EnsureNavMesh()
+        internal static void EnsureNavMesh()
         {
             if (Object.FindAnyObjectByType<NavMeshSurface>() != null) return;
 
@@ -533,7 +533,7 @@ namespace OCoveiro.EditorTools
 
         // ================================================================ Cena
 
-        private static void BuildAtmosphere()
+        internal static void BuildAtmosphere()
         {
             var moon = new GameObject("Luz da Lua");
             var light = moon.AddComponent<Light>();
@@ -585,7 +585,7 @@ namespace OCoveiro.EditorTools
             candleLight.color = new Color(1f, 0.55f, 0.2f);
         }
 
-        private static void BuildCamera()
+        internal static void BuildCamera()
         {
             var cameraObject = new GameObject("Main Camera") { tag = "MainCamera" };
             var camera = cameraObject.AddComponent<Camera>();
@@ -597,7 +597,7 @@ namespace OCoveiro.EditorTools
             cameraObject.transform.SetPositionAndRotation(new Vector3(-8f, 14f, -8f), Quaternion.Euler(50f, 45f, 0f));
         }
 
-        private static void BuildNetworkManager(GameObject playerPrefab)
+        internal static void BuildNetworkManager(GameObject playerPrefab)
         {
             var networkObject = new GameObject("NetworkManager");
             var networkManager = networkObject.AddComponent<NetworkManager>();
@@ -698,7 +698,7 @@ namespace OCoveiro.EditorTools
             part.GetComponent<Renderer>().sharedMaterial = material;
         }
 
-        private static Material GetOrCreateMaterial(string name, Color color, Color? emission = null)
+        internal static Material GetOrCreateMaterial(string name, Color color, Color? emission = null)
         {
             EnsureFolder(MaterialsFolder);
             string path = $"{MaterialsFolder}/{name}.mat";

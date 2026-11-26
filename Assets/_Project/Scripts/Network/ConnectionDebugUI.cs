@@ -1,10 +1,11 @@
+using OCoveiro.UI;
 using UnityEngine;
 
 namespace OCoveiro.Network
 {
     /// <summary>
-    /// Menu de conexão TEMPORÁRIO (OnGUI) só para testar a rede na semana 1.
-    /// Na semana 3 é substituído pelo menu de verdade (uGUI + Relay).
+    /// Menu de conexão PROVISÓRIO (OnGUI) da semana 1. Some sozinho quando existe o MainMenu na cena;
+    /// fica no projeto só como reserva para testes rápidos.
     /// </summary>
     [RequireComponent(typeof(ConnectionManager))]
     public class ConnectionDebugUI : MonoBehaviour
@@ -16,18 +17,20 @@ namespace OCoveiro.Network
 
         private void OnGUI()
         {
+            if (MainMenu.Exists) return;
+
             GUILayout.BeginArea(new Rect(16, 16, 260, 220), GUI.skin.box);
             GUILayout.Label("O Coveiro — teste de rede");
 
             if (!connection.IsRunning)
             {
                 if (GUILayout.Button("Jogar solo")) connection.StartSolo();
-                if (GUILayout.Button("Hospedar (Coveiro)")) connection.StartHost();
+                if (GUILayout.Button("Hospedar (Coveiro)")) connection.StartLanHost();
 
                 GUILayout.Space(8);
                 GUILayout.Label("IP do host:");
                 hostAddress = GUILayout.TextField(hostAddress);
-                if (GUILayout.Button("Entrar (Aprendiz)")) connection.StartClient(hostAddress.Trim());
+                if (GUILayout.Button("Entrar (Aprendiz)")) connection.StartLanClient(hostAddress.Trim());
             }
             else if (GUILayout.Button("Sair da partida"))
             {

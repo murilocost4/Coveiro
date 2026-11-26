@@ -47,8 +47,14 @@ namespace OCoveiro.Data
         public float lanternRadius = 7f;
         public float lanternIntensity = 3f;
 
-        [Header("Caído (provisório)")]
-        [Tooltip("Semana 2: o jogador caído levanta sozinho depois deste tempo. Na semana 4 vira o sistema de reanimar.")]
-        public float downedDuration = 3f;
+        [Header("Caído e reanimar")]
+        [Tooltip("Segundos segurando o botão de interagir ao lado do parceiro caído.")]
+        public float reviveHoldTime = 2.5f;
+        [Tooltip("Vida com que o parceiro levanta (fração da vida máxima).")]
+        [Range(0.1f, 1f)] public float reviveHealthFraction = 0.4f;
+        [Tooltip("Distância máxima para reanimar.")]
+        public float reviveRange = 1.8f;
+        [Tooltip("Quando todos caem: segundos até despertar no último altar.")]
+        public float wipeDelay = 3.5f;
     }
 }

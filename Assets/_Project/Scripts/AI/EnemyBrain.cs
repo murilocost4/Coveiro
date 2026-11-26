@@ -4,6 +4,7 @@ using OCoveiro.Core;
 using OCoveiro.Data;
 using OCoveiro.Player;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 
 namespace OCoveiro.AI
@@ -277,7 +278,7 @@ namespace OCoveiro.AI
 
         private void OnDiedServer() => ChangeState(EnemyStateId.Dead);
 
-        /// <summary>Host: volta ao posto com vida cheia (usado pelo altar na semana 4).</summary>
+        /// <summary>Host: volta ao posto com vida cheia (altar de vigília / todos caíram). Mortos se levantam.</summary>
         public void ResetToSpawn()
         {
             if (!IsServer) return;
@@ -285,6 +286,9 @@ namespace OCoveiro.AI
             Target = null;
             poiseDamage = 0f;
             Motor.Warp(SpawnPosition, SpawnRotation);
+            // Teleporte pela rede: nos clientes o inimigo some e reaparece no posto, sem deslizar.
+            if (TryGetComponent(out NetworkTransform networkTransform) && networkTransform.CanCommitToTransform)
+                networkTransform.Teleport(SpawnPosition, SpawnRotation, transform.localScale);
             ChangeState(EnemyStateId.Idle);
         }
 

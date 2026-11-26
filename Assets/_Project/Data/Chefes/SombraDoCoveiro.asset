@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a6eb0b39cf374902841877f053145b9, type: 3}
+  m_Name: SombraDoCoveiro
+  m_EditorClassIdentifier: Assembly-CSharp::OCoveiro.Data.ShadowData
+  displayName: A Sombra do Coveiro
+  maxHealth: 430
+  coopHealthMultiplier: 1.7
+  phaseTwoAt: 0.5
+  moveSpeed: 3
+  phaseTwoMoveSpeed: 3.5
+  turnSpeed: 540
+  recoverTime: {x: 0.8, y: 1.25}
+  phaseTwoRecoverTime: {x: 0.55, y: 0.9}
+  approachTimeout: 2.5
+  comboRange: 2.2
+  comboReach: 2.4
+  comboArc: 120
+  comboWindup: 0.5
+  comboGap: 0.48
+  comboDamage: 10
+  comboKnockback: 4
+  comboRecovery: 0.65
+  heavyRange: 2.6
+  heavyReach: 2.9
+  heavyArc: 150
+  heavyWindup: 1.15
+  heavyDamage: 24
+  heavyKnockback: 10
+  heavyRecovery: 0.9
+  heavyChance: 0.35
+  dodgeDistance: 4.5
+  dodgeDuration: 0.4
+  dodgeCooldown: 4
+  phaseShiftDuration: 2.2
+  fadeDuration: 3
+  lightAttack1: Melee_1H_Attack_Slice_Horizontal
+  lightAttack2: Melee_1H_Attack_Slice_Diagonal
+  lightAttack3: Melee_1H_Attack_Chop
+  heavyAttack: Melee_2H_Attack_Chop
+  dodgeAnimation: Dodge_Backward
+  wakeAnimation: Skeletons_Awaken_Standing
+  shiftAnimation: Skeletons_Taunt_Longer
+  deathAnimation: Death_A
+  revealLines:
+  - "Voc\xEA demorou, coveiro."
+  - Lembra da torre? Da noite em que a febre levou a Lia?
+  - "Voc\xEA subiu e segurou o badalo com as duas m\xE3os, para ela n\xE3o partir."
+  - "O sino se partiu. E voc\xEA enterrou essa lembran\xE7a mais fundo que qualquer corpo."
+  - "Eu sou o que n\xE3o deixou ela ir. A \xFAltima \xE2ncora."
+  retryLine: "De novo? Voc\xEA nunca soube soltar."
+  speaker: A Sombra

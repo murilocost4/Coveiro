@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using OCoveiro.Data;
 using Unity.Netcode;
+using OCoveiro.Core;
 using UnityEngine;
 
 namespace OCoveiro.Player
@@ -34,10 +35,10 @@ namespace OCoveiro.Player
         private float flickerSeed;
 
         public bool IsOn => isOn.Value;
-        public float MaxOil => stats != null ? stats.maxOil : 100f;
+        public float MaxOil => (stats != null ? stats.maxOil : 100f) + World.Progress.ExtraOil;
         public float Oil => IsOwner ? oil : netOil.Value;
         public float NormalizedOil => MaxOil > 0f ? Oil / MaxOil : 0f;
-        public float Radius => stats != null ? stats.lanternRadius : 7f;
+        public float Radius => (stats != null ? stats.lanternRadius : 7f) * World.Progress.LanternRadiusMultiplier;
         public Vector3 LightPosition => lanternLight != null ? lanternLight.transform.position : transform.position;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -96,7 +97,11 @@ namespace OCoveiro.Player
             isOn.OnValueChanged -= OnLitChanged;
         }
 
-        private void OnLitChanged(bool previous, bool current) => ApplyLight();
+        private void OnLitChanged(bool previous, bool current)
+        {
+            ApplyLight();
+            Sfx.Play(current ? "lantern_on" : "lantern_off", LightPosition, 0.8f);
+        }
 
         public void Toggle()
         {

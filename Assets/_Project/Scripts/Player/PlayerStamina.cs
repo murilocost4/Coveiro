@@ -19,7 +19,7 @@ namespace OCoveiro.Player
         private float current;
         private float regenBlockedUntil;
 
-        public float Max => stats != null ? stats.maxStamina : 100f;
+        public float Max => (stats != null ? stats.maxStamina : 100f) + World.Progress.ExtraStamina;
         public float Current => IsOwner ? current : netStamina.Value;
         public float Normalized => Max > 0f ? Current / Max : 0f;
 

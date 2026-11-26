@@ -6,6 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/Hub_Capela.unity
+    guid: 48bec30b1f5a247018ec4e847dfe82d5
+  - enabled: 1
+    path: Assets/_Project/Scenes/Area1_CasaDaViuva.unity
+    guid: 5d2b6daab006d45d4960f977bbdcd289
+  - enabled: 1
+    path: Assets/_Project/Scenes/Cripta_DoSino.unity
+    guid: 2513239e5d55b4bbc909a591f452dc69
+  - enabled: 1
     path: Assets/_Project/Scenes/TesteRede.unity
     guid: 8817019c711344084b00dd4f9e184343
   - enabled: 1

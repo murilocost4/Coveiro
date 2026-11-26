@@ -6,8 +6,8 @@ using UnityEngine;
 namespace OCoveiro.UI
 {
     /// <summary>
-    /// HUD PROVISÓRIO (OnGUI) para testar o combate na semana 2.
-    /// Na semana 4 é substituído pelo HUD de verdade (uGUI), que escuta os GameEvents.
+    /// HUD PROVISÓRIO (OnGUI) da semana 2. Some sozinho quando o GameHUD (uGUI) existe na cena;
+    /// fica no projeto só como reserva para testes rápidos.
     /// </summary>
     public class DebugHUD : MonoBehaviour
     {
@@ -20,6 +20,7 @@ namespace OCoveiro.UI
 
         private void OnGUI()
         {
+            if (GameHUD.Exists) return; // o HUD definitivo está na cena
             PlayerAppearance local = null;
             PlayerAppearance partner = null;
             foreach (var player in PlayerAppearance.All)

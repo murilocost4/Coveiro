@@ -21,6 +21,8 @@ namespace OCoveiro.AI
 
         // Momento do impacto dentro dos clipes de golpe (fração do clipe).
         private const float ImpactMoment = 0.42f;
+        // Levantar do chão quando o altar devolve os mortos-vivos ao posto.
+        private const string RiseAnimation = "Skeletons_Awaken_Floor";
 
         [SerializeField] private Transform body;
         [SerializeField] private Transform arm;
@@ -97,9 +99,21 @@ namespace OCoveiro.AI
 
             if (state != lastState || !Mathf.Approximately(brain.StateChangedAt, lastStateChange))
             {
+                bool risingFromDeath = lastState == EnemyStateId.Dead && state != EnemyStateId.Dead;
+                bool firstState = lastState == (EnemyStateId)255; // acabou de entrar na partida: sem som
                 lastState = state;
                 lastStateChange = brain.StateChangedAt;
-                if (Animated) PlayStateAnimation(state, data);
+                if (!firstState) PlayStateSound(state, data);
+                if (Animated)
+                {
+                    if (risingFromDeath) anim.Play(RiseAnimation, 0.05f); // o altar devolveu o morto-vivo
+                    else PlayStateAnimation(state, data);
+                }
+                else if (risingFromDeath && body != null)
+                {
+                    body.localRotation = bodyBaseRotation;
+                    body.localPosition = bodyBasePosition;
+                }
             }
 
             if (!show) return;
@@ -121,6 +135,24 @@ namespace OCoveiro.AI
 
             if (!Animated) UpdateProceduralPose(state, t, data);
             ApplyColors(tint, tintAmount);
+        }
+
+        /// <summary>Som de cada estado (o grito do Vigia, o golpe no momento do impacto, os ossos caindo).</summary>
+        private void PlayStateSound(EnemyStateId state, EnemyData data)
+        {
+            Vector3 position = transform.position + Vector3.up;
+            switch (state)
+            {
+                case EnemyStateId.Alert:
+                    Sfx.Play("alert_scream", position, 1f);
+                    break;
+                case EnemyStateId.Attack:
+                    Sfx.Play("enemy_swing", position, 0.75f, data.attackWindup * 0.85f, data.spectral ? 1.3f : 1f);
+                    break;
+                case EnemyStateId.Dead:
+                    Sfx.Play("bone_rattle", position, 0.9f, 0f, data.spectral ? 1.4f : 1f);
+                    break;
+            }
         }
 
         /// <summary>Cada estado da IA vira uma animação.</summary>

@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f40f3ae37bea845deb90ebda775d9ae4, type: 3}
+  m_Name: ViuvaMorra
+  m_EditorClassIdentifier: Assembly-CSharp::OCoveiro.Data.BossData
+  displayName: "Vi\xFAva Morra"
+  defeatFlag: ancora_viuva
+  maxHealth: 420
+  coopHealthMultiplier: 1.6
+  phaseTwoAt: 0.5
+  moveSpeed: 2.3
+  phaseTwoMoveSpeed: 3.2
+  turnSpeed: 300
+  recoverTime: {x: 0.9, y: 1.4}
+  phaseTwoRecoverTime: {x: 0.5, y: 0.9}
+  approachTimeout: 3
+  sweepRange: 2.8
+  sweepReach: 3.3
+  sweepArc: 200
+  sweepWindup: 0.9
+  phaseTwoSweepWindup: 0.65
+  sweepActive: 0.2
+  sweepRecovery: 0.7
+  sweepDamage: 22
+  sweepKnockback: 8
+  screamWindup: 1.1
+  screamRecovery: 0.6
+  screamCooldown: 14
+  screamRadius: 5
+  screamDamage: 8
+  screamKnockback: 10
+  candlesOutDuration: 5
+  teleportVanish: 0.4
+  teleportAppear: 0.35
+  teleportCooldown: 6
+  teleportBehindDistance: 2.4
+  chargeWindup: 0.85
+  chargeSpeed: 13
+  chargeMaxDistance: 13
+  chargeWidth: 1.3
+  chargeDamage: 26
+  chargeKnockback: 12
+  chargeRecovery: 0.9
+  chargeCooldown: 4
+  chargeMinDistance: 4.5
+  phaseShiftDuration: 2.4
+  summonPrefab: {fileID: 9012032355882965655, guid: d9e862ffa8b744d1a81bae7b28b73576, type: 3}
+  summonCount: 2
+  dormantAnimation: Sit_Floor_Idle
+  wakeAnimation: Sit_Floor_StandUp
+  wakeDuration: 2.2
+  sweepAnimation: Melee_2H_Attack_Slice
+  screamAnimation: Skeletons_Taunt_Longer
+  chargeWindupAnimation: Skeletons_Taunt
+  chargeAnimation: Melee_1H_Attack_Stab
+  appearAnimation: Spawn_Air
+  kneelAnimation: Sit_Floor_Down
+  riteLines:
+  - "...Ele ainda est\xE1 com febre."
+  - Se eu sair, quem vai cuidar dele?
+  - "Voc\xEA tamb\xE9m n\xE3o deixou ir, n\xE3o \xE9, coveiro?"
+  - "...Ent\xE3o cuide dele por mim."
+  secondsPerLine: 3.6
+  riteEnding: "O Coveiro cobre o ber\xE7o com terra. Uma luz sobe."

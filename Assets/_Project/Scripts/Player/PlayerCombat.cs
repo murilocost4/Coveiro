@@ -68,7 +68,7 @@ namespace OCoveiro.Player
 
         public PlayerState State { get; private set; } = PlayerState.Free;
         public int Flasks => flasks.Value;
-        public int MaxFlasks => stats != null ? stats.flaskCount : 3;
+        public int MaxFlasks => (stats != null ? stats.flaskCount : 3) + World.Progress.ExtraFlasks;
 
         private void Awake()
         {
@@ -88,7 +88,7 @@ namespace OCoveiro.Player
             if (IsServer && stats != null)
             {
                 health.SetMax(stats.maxHealth);
-                flasks.Value = stats.flaskCount;
+                flasks.Value = MaxFlasks;
             }
         }
 
@@ -397,7 +397,7 @@ namespace OCoveiro.Player
                 toTarget.y = 0f;
                 if (toTarget.sqrMagnitude > 0.01f && Vector3.Angle(forward, toTarget) > attack.arcAngle * 0.5f) continue;
 
-                float damage = attack.damage;
+                float damage = attack.damage * World.Progress.ShovelDamageMultiplier;
                 if (Lantern.IsLit(target.transform.position)) damage *= weapon.litDamageMultiplier;
 
                 var info = new DamageInfo
@@ -430,7 +430,7 @@ namespace OCoveiro.Player
         /// <summary>Host: devolve os frascos (altar de vigília, semana 4).</summary>
         public void RefillFlasks()
         {
-            if (IsServer && stats != null) flasks.Value = stats.flaskCount;
+            if (IsServer && stats != null) flasks.Value = MaxFlasks;
         }
 
         // ------------------------------------------------------------------ feedback
@@ -473,7 +473,7 @@ namespace OCoveiro.Player
 
         private void UpdateDebugKeys()
         {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEBUG
             if (input.DebugDamagePressed) DebugDamageSelfRpc();
             if (input.DebugRefillPressed)
             {
@@ -484,7 +484,7 @@ namespace OCoveiro.Player
 #endif
         }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEBUG
         [Rpc(SendTo.Server)]
         private void DebugDamageSelfRpc()
         {
